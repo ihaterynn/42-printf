@@ -33,6 +33,7 @@ int ft_print_hex_lower(unsigned long num)
     char c;
     int count;
 
+    count = 0;
     hexcode = "0123456789abcdef";
     if (num >= 16)
         count += ft_print_hex_lower(num / 16);
@@ -47,6 +48,7 @@ int ft_print_hex_upper(unsigned long num)
     char c;
     int count;
 
+    count = 0;
     hexcode = "0123456789ABCDEF";
     if (num >= 16)
         count += ft_print_hex_upper(num / 16);
@@ -58,7 +60,6 @@ int ft_print_hex_upper(unsigned long num)
 int ft_print_ptr(void *ptr)
 {
     unsigned long address;
-    char *temp;
     int bytes;
 
     if (ptr == NULL)
