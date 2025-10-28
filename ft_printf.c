@@ -1,7 +1,7 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   printf.c                                           :+:      :+:    :+:   */
+/*   ft_printf.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: ryachan <ryachan@student.42kl.edu.my>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
@@ -11,6 +11,33 @@
 /* ************************************************************************** */
 
 # include "ft_printf.h"
+
+int ft_print_char(char c)
+{
+    write(1, &c, 1);
+    return (1);
+}
+
+int ft_print_str(char *str)
+{
+    int i;
+
+    if (str == NULL)
+            return (write(1, "(null)", 6));
+    i = 0;
+    while (str[i] != '\0')
+    {
+        write(1, &str[i], 1);
+        i++;
+    }
+    return (i);
+}
+
+int ft_print_percent(void)
+{
+    write(1, "%", 1);
+    return (1);
+}
 
 int ft_format(va_list args, char format)
 {

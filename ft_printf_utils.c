@@ -1,7 +1,7 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   printf_utils.c                                     :+:      :+:    :+:   */
+/*   ft_printf_utils.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: ryachan <ryachan@student.42kl.edu.my>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
@@ -11,21 +11,6 @@
 /* ************************************************************************** */
 
 # include "ft_printf.h"
-
-int count_num(unsigned int num)
-{
-    int count;
-
-    count = 0;
-    if (num == 0)
-        return (1);
-    while (num > 0)
-    {
-        num /= 10;
-        count++;
-    }   
-    return (count);
-}
 
 int ft_print_hex_lower(unsigned long num)
 {
@@ -70,12 +55,6 @@ int ft_print_ptr(void *ptr)
     return (bytes + 2);
 }
 
-int ft_print_char(char c)
-{
-    write(1, &c, 1);
-    return (1);
-}
-
 int ft_print_int(int c)
 {
     int i;
@@ -92,36 +71,15 @@ int ft_print_int(int c)
     return (i);
 }
 
-int ft_print_str(char *str)
-{
-    int i;
-
-    if (str == NULL)
-            return (write(1, "(null)", 6));
-    i = 0;
-    while (str[i] != '\0')
-    {
-        write(1, &str[i], 1);
-        i++;
-    }
-    return (i);
-}
-
 int ft_print_uint(unsigned int num)
 {
     char digit;
     int count;
 
-    count = count_num(num);
+    count = 0;
     if (num > 9)
-        ft_print_uint(num / 10);
+        count += ft_print_uint(num / 10);
     digit = (num % 10) + '0';
     write(1, &digit, 1);
-    return (count);
-}
-
-int ft_print_percent(void)
-{
-    write(1, "%", 1);
-    return (1);
+    return (count + 1);
 }
