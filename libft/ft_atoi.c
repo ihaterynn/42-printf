@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_atoi.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ryachan <ryachan@student.42kl.edu.my>      +#+  +:+       +#+        */
+/*   By: ryachan <ryachan@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/30 09:41:03 by ryachan           #+#    #+#             */
-/*   Updated: 2025/05/30 09:41:03 by ryachan          ###   ########.fr       */
+/*   Updated: 2025/10/29 21:26:27 by ryachan          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,6 @@ int	ft_isspace(char c)
 	return (c == ' ' || c == '\t' || c == '\n'
 		|| c == '\v' || c == '\f' || c == '\r');
 }
-
 
 int	ft_parse_sign(const char *str, int *i)
 {
